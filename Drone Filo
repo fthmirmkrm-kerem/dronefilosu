@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+
+    int yukler[7]       = {350, 600, 200, 450, 500, 100, 400};
+    int hizlar[7]       = {40,  30,  80,  20,  50,  60,  25};
+    int yukseklikler[7] = {50,  70, 150,  10, 210, 180,  90};
+
+    for (int i = 0; i < 7; i++) {
+
+        int yuk = yukler[i];
+        int hiz = hizlar[i];
+        int yukseklik = yukseklikler[i];
+
+        
+        int consumed = (hiz / 10) * 5;
+        int pil = 100 - consumed;
+        if (pil < 0) pil = 0;
+
+        string mesaj = "Ucus guvenli.";
+
+       
+        if (yuk > 500) {
+            mesaj = "Agir yuk, ucamaz!";
+        }
+      
+        else if (pil < 30) {
+            mesaj = "Pil seviyesi dusuk, ucus guvensiz!";
+        }
+        
+        else if (yukseklik < 20 || yukseklik > 200) {
+            mesaj = "Yukseklik/radar problemi, ucus guvensiz!";
+        }
+
+        cout << "Drone " << i+1
+             << "  Yuk: " << yuk
+             << "  Hiz: " << hiz
+             << "  Yukseklik: " << yukseklik
+             << "  Pil: " << pil
+             << "  " << mesaj << endl;
+    }
+
+    return 0;
+}
